@@ -1,4 +1,4 @@
-using Dalamud.Game;
+﻿using Dalamud.Game;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState;
 using Dalamud.Game.ClientState.Objects;
@@ -57,7 +57,7 @@ namespace BDTHPlugin
 
       CommandManager.AddHandler(commandName, new CommandInfo(OnCommand)
       {
-        HelpMessage = "Opens the controls for Burning Down the House plugin."
+        HelpMessage = "打开 Burning Down the House 家具摆放插件的控制面板。"
       });
 
       // Set the ImGui context 
@@ -157,7 +157,7 @@ namespace BDTHPlugin
             // Only allow furnishing list when the housing window is open.
             if (!_memory.IsHousingOpen())
             {
-              Chat.PrintError("Cannot open furnishing list unless housing menu is open.");
+              Chat.PrintError("只有在装修菜单打开时才能打开家具列表。");
               _ui.Furniture.IsOpen = false;
               return;
             }
@@ -165,7 +165,7 @@ namespace BDTHPlugin
             // Disallow the ability to open furnishing list outdoors.
             if (IsOutdoors())
             {
-              Chat.PrintError("Cannot open furnishing outdoors currently.");
+              Chat.PrintError("当前不支持在室外打开家具列表。");
               _ui.Furniture.IsOpen = false;
               return;
             }
@@ -208,7 +208,7 @@ namespace BDTHPlugin
           }
           catch (Exception ex)
           {
-            Log.Error(ex, "Error when positioning with command");
+            Log.Error(ex, "通过命令设置位置和旋转时出错");
           }
         }
       }

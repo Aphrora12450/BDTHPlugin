@@ -2,5 +2,6 @@
 .idea/
 */obj/
 */bin/
+artifacts/
 *.user
 */packages.lock.json

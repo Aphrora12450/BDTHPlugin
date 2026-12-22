@@ -1,11 +1,11 @@
 {
-  "Author": "LeonBlade",
-  "Name": "Burning Down the House",
-  "Description": "Move around housing items with coordinates and allows you to place anywhere.",
-  "Punchline": "House decorating made easy!",
+  "Author": "LeonBlade, 极光",
+  "Name": "Burning Down the House—Aurora",
+  "Description": "通过坐标移动家具，并解除大部分家具的摆放限制。",
+  "Punchline": "让房屋装修更轻松！",
   "InternalName": "BDTHPlugin",
-  "AssemblyVersion": "1.7.4.2",
-  "RepoUrl": "https://github.com/LeonBlade/BDTHPlugin",
+  "AssemblyVersion": "1.7.4.3",
+  "RepoUrl": "https://github.com/Aphrora12450/BDTHPlugin",
   "ApplicableVersion": "any",
   "Tags": [
     "bdth",
@@ -17,5 +17,5 @@
     "LeonBlade"
   ],
   "DalamudApiLevel": 15,
-  "IconUrl": "https://github.com/LeonBlade/BDTHPlugin/raw/main/icon.png"
+  "IconUrl": "https://raw.githubusercontent.com/Aphrora12450/BDTHPlugin/main/icon.png"
 }

@@ -8,7 +8,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.Object;
 
 namespace BDTHPlugin.Interface.Windows
 {
-  public class FurnitureList() : Window("Furnishing List")
+  public class FurnitureList() : Window("家具列表##BDTHFurnitureList")
   {
     private static PluginMemory Memory => Plugin.GetMemory();
     private static Configuration Configuration => Plugin.GetConfiguration();
@@ -71,7 +71,7 @@ namespace BDTHPlugin.Interface.Windows
       };
 
       var sortByDistance = Configuration.SortByDistance;
-      if (ImGui.Checkbox("Sort by distance", ref sortByDistance))
+      if (ImGui.Checkbox("按距离排序", ref sortByDistance))
       {
         Configuration.SortByDistance = sortByDistance;
         Configuration.Save();
@@ -91,9 +91,9 @@ namespace BDTHPlugin.Interface.Windows
       if (!ImGui.BeginTable("FurnishingListItems", 3))
         return;
 
-      ImGui.TableSetupColumn("Icon", ImGuiTableColumnFlags.WidthFixed, 0f);
-      ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch, 0f);
-      ImGui.TableSetupColumn("Distance", ImGuiTableColumnFlags.WidthFixed, 0f);
+      ImGui.TableSetupColumn("图标", ImGuiTableColumnFlags.WidthFixed, 0f);
+      ImGui.TableSetupColumn("名称", ImGuiTableColumnFlags.WidthStretch, 0f);
+      ImGui.TableSetupColumn("距离", ImGuiTableColumnFlags.WidthFixed, 0f);
       ImGui.TableHeadersRow();
 
       try
@@ -152,7 +152,7 @@ namespace BDTHPlugin.Interface.Windows
       }
       catch (Exception ex)
       {
-        Plugin.Log.Error(ex, ex.Source ?? "No source found");
+        Plugin.Log.Error(ex, ex.Source ?? "未知来源");
       }
       finally
       {

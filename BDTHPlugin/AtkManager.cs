@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Dalamud.Game.NativeWrapper;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -75,7 +75,7 @@ namespace BDTHPlugin
         }
         catch (Exception ex)
         {
-          Plugin.Log.Error("Could not set visibility", ex);
+          Plugin.Log.Error("无法设置窗口可见性", ex);
         }
       }
     }

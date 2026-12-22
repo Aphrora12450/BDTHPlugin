@@ -8,36 +8,36 @@ namespace BDTHPlugin.Interface.Windows
   {
     private static PluginMemory Memory => Plugin.GetMemory();
 
-    public DebugWindow() : base("BDTH Debug")
+    public DebugWindow() : base("BDTH 调试##BDTHDebug")
     {
 
     }
 
     public unsafe override void Draw()
     {
-      ImGui.Text($"Gamepad Mode: {PluginMemory.GamepadMode}");
-      ImGui.Text($"CanEditItem: {Memory.CanEditItem()}");
-      ImGui.Text($"IsHousingOpen: {Memory.IsHousingOpen()}");
+      ImGui.Text($"手柄模式：{PluginMemory.GamepadMode}");
+      ImGui.Text($"可编辑家具：{Memory.CanEditItem()}");
+      ImGui.Text($"装修界面已打开：{Memory.IsHousingOpen()}");
       ImGui.Separator();
-      ImGui.Text($"LayoutWorld: {(ulong)Memory.Layout:X}");
-      ImGui.Text($"Housing Structure: {(ulong)Memory.HousingStructure:X}");
-      ImGui.Text($"Mode: {Memory.HousingStructure->Mode}");
-      ImGui.Text($"State: {Memory.HousingStructure->State}");
-      ImGui.Text($"State2: {Memory.HousingStructure->State2}");
-      ImGui.Text($"Active: {(ulong)Memory.HousingStructure->ActiveItem:X}");
-      ImGui.Text($"Hover: {(ulong)Memory.HousingStructure->HoverItem:X}");
-      ImGui.Text($"Rotating: {Memory.HousingStructure->Rotating}");
+      ImGui.Text($"布局世界：{(ulong)Memory.Layout:X}");
+      ImGui.Text($"房屋结构：{(ulong)Memory.HousingStructure:X}");
+      ImGui.Text($"模式：{Memory.HousingStructure->Mode}");
+      ImGui.Text($"状态：{Memory.HousingStructure->State}");
+      ImGui.Text($"状态2：{Memory.HousingStructure->State2}");
+      ImGui.Text($"当前家具：{(ulong)Memory.HousingStructure->ActiveItem:X}");
+      ImGui.Text($"悬停家具：{(ulong)Memory.HousingStructure->HoverItem:X}");
+      ImGui.Text($"旋转中：{Memory.HousingStructure->Rotating}");
       ImGui.Separator();
-      ImGui.Text($"Housing Module: {(ulong)Memory.HousingModule:X}");
-      ImGui.Text($"Current Territory: {(ulong)Memory.HousingModule->CurrentTerritory:X}");
-      ImGui.Text($"Outdoor Territory: {(ulong)Memory.HousingModule->OutdoorTerritory:X}");
-      ImGui.Text($"Indoor Territory: {(ulong)Memory.HousingModule->IndoorTerritory:X}");
+      ImGui.Text($"房屋模块：{(ulong)Memory.HousingModule:X}");
+      ImGui.Text($"当前区域：{(ulong)Memory.HousingModule->CurrentTerritory:X}");
+      ImGui.Text($"室外区域：{(ulong)Memory.HousingModule->OutdoorTerritory:X}");
+      ImGui.Text($"室内区域：{(ulong)Memory.HousingModule->IndoorTerritory:X}");
       var active = Memory.HousingStructure->ActiveItem;
       if (active != null)
       {
         ImGui.Separator();
         var pos = Memory.HousingStructure->ActiveItem->Transform.Translation;
-        ImGui.Text($"Position: {pos.X}, {pos.Y}, {pos.Z}");
+        ImGui.Text($"位置：{pos.X}, {pos.Y}, {pos.Z}");
       }
     }
   }

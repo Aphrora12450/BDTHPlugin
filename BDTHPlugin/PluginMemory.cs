@@ -1,4 +1,4 @@
-using Dalamud.Game.NativeWrapper;
+﻿using Dalamud.Game.NativeWrapper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -78,7 +78,7 @@ namespace BDTHPlugin
       }
       catch (Exception ex)
       {
-        Plugin.Log.Error(ex, "Error while calling PluginMemory.ctor()");
+        Plugin.Log.Error(ex, "初始化 PluginMemory 时出错");
       }
     }
 
@@ -95,7 +95,7 @@ namespace BDTHPlugin
       }
       catch (Exception ex)
       {
-        Plugin.Log.Error(ex, "Error while calling PluginMemory.Dispose()");
+        Plugin.Log.Error(ex, "释放 PluginMemory 时出错");
       }
     }
 
@@ -147,12 +147,12 @@ namespace BDTHPlugin
     {
       // Ensure that we're hooked and have the housing structure address.
       if (HousingStructure == null)
-        throw new PluginException("Housing structure is invalid!");
+        throw new PluginException("房屋结构无效！");
 
       // Ensure active item pointer isn't null.
       var item = HousingStructure->ActiveItem;
       if (item == null)
-        throw new PluginException("No valid item selected!");
+        throw new PluginException("未选中有效的家具！");
 
       // Return the position vector.
       return item->Transform.Translation;
@@ -166,12 +166,12 @@ namespace BDTHPlugin
     {
       // Ensure that we're hooked and have the housing structure address.
       if (HousingStructure == null)
-        throw new PluginException("Housing structure is invalid!");
+        throw new PluginException("房屋结构无效！");
 
       // Ensure active item pointer isn't null.
       var item = HousingStructure->ActiveItem;
       if (item == null)
-        throw new PluginException("No valid item selected!");
+        throw new PluginException("未选中有效的家具！");
 
       // Return the rotation radian.
       return Util.FromQ(item->Transform.Rotation);
@@ -204,7 +204,7 @@ namespace BDTHPlugin
       }
       catch (Exception ex)
       {
-        Plugin.Log.Error(ex, "Error occured while writing position!");
+        Plugin.Log.Error(ex, "写入位置时出错！");
       }
     }
 
@@ -227,7 +227,7 @@ namespace BDTHPlugin
       }
       catch (Exception ex)
       {
-        Plugin.Log.Error(ex, "Error occured while writing rotation!");
+        Plugin.Log.Error(ex, "写入旋转角度时出错！");
       }
     }
 
@@ -284,7 +284,7 @@ namespace BDTHPlugin
       }
       catch (Exception ex)
       {
-        Plugin.Log.Error(ex, "Unknown exception");
+        Plugin.Log.Error(ex, "未知异常");
         Position = Vector3.Zero;
         Rotation = Vector3.Zero;
       }

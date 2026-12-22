@@ -1,6 +1,12 @@
-﻿<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+﻿<Project Sdk="Dalamud.CN.NET.Sdk/15.0.0">
+  <!--
+    Dual-client build:
+      China (default): dotnet build .\BDTHPlugin.sln -c Release
+      Global:          dotnet build .\BDTHPlugin.sln -c Release -p:Use_Dalamud_CN=false
+    Dalamud.CN.NET.Sdk selects XIVLauncherCN's or XIVLauncher's "addon\Hooks\dev" libraries based on Use_Dalamud_CN.
+  -->
   <PropertyGroup>
-    <Version>1.7.4.2</Version>
+    <Version>1.7.4.3</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
     <ProduceReferenceAssembly>false</ProduceReferenceAssembly>

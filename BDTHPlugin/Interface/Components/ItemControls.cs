@@ -47,10 +47,10 @@ namespace BDTHPlugin.Interface.Components
           DrawDragCoord("##bdth-xdrag", ref Memory.Position.X);
           DrawDragCoord("##bdth-ydrag", ref Memory.Position.Y);
           DrawDragCoord("##bdth-zdrag", ref Memory.Position.Z);
-          ImGui.Text("position");
+          ImGui.Text("位置");
 
           DrawDragRotate("##bdth-rydrag", ref Memory.Rotation.Y);
-          ImGui.Text("rotation");
+          ImGui.Text("旋转");
         }
         ImGui.PopItemWidth();
       }
@@ -59,8 +59,8 @@ namespace BDTHPlugin.Interface.Components
       if (ImGui.IsItemHovered())
       {
         ImGui.BeginTooltip();
-        ImGui.Text("Click and drag each to move the selected item.");
-        ImGui.Text("Change the drag option below to influence how much it moves as you drag.");
+        ImGui.Text("点击并拖动这些数值可以移动选中的家具。");
+        ImGui.Text("调整下方的拖动步长可改变拖动时数值的变化幅度。");
         ImGui.EndTooltip();
       }
 
@@ -73,7 +73,7 @@ namespace BDTHPlugin.Interface.Components
           copyRotation = Memory.Rotation.Y;
         }
         if (ImGui.IsItemHovered())
-          ImGui.SetTooltip("Copy Position & Rotation");
+          ImGui.SetTooltip("复制位置和旋转角度");
 
         ImGui.BeginDisabled(copyPosition == null || copyRotation == null);
         {
@@ -83,17 +83,17 @@ namespace BDTHPlugin.Interface.Components
             Memory.WriteRotation(Memory.Rotation with { Y = copyRotation.Value });
           }
           if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Paste Position & Rotation");
+            ImGui.SetTooltip("粘贴位置和旋转角度");
         }
         ImGui.EndDisabled();
       }
 
       ImGui.EndGroup();
 
-      DrawInputCoord("x coord##bdth-x", ref Memory.Position.X, ref lockX, RED);
-      DrawInputCoord("y coord##bdth-y", ref Memory.Position.Y, ref lockY, GREEN);
-      DrawInputCoord("z coord##bdth-z", ref Memory.Position.Z, ref lockZ, BLUE);
-      DrawInputRotate("ry degree##bdth-ry", ref Memory.Rotation.Y);
+      DrawInputCoord("X 坐标##bdth-x", ref Memory.Position.X, ref lockX, RED);
+      DrawInputCoord("Y 坐标##bdth-y", ref Memory.Position.Y, ref lockY, GREEN);
+      DrawInputCoord("Z 坐标##bdth-z", ref Memory.Position.Z, ref lockZ, BLUE);
+      DrawInputRotate("绕Y轴旋转角度##bdth-ry", ref Memory.Rotation.Y);
     }
 
     private void HandleScrollInput(ref float f)

@@ -13,9 +13,9 @@ First, you must use the [FFXIVQuickLauncher](https://github.com/goatcorp/FFXIVQu
 ## How do I install it?
 在 Dalamud 的「设置 → 实验性功能 → 自定义插件仓库」中添加：
 
-`https://raw.githubusercontent.com/Aphrora12450/BDTHPlugin/main/pluginmaster.json`（国服构建）
+`https://raw.githubusercontent.com/Aphrora12450/Aurora/main/pluginmaster.json`（国服构建）
 
-国际服请改用：`https://raw.githubusercontent.com/Aphrora12450/BDTHPlugin/main/pluginmaster-global.json`
+国际服请改用：`https://raw.githubusercontent.com/Aphrora12450/Aurora-Global/main/pluginmaster.json`
 
 然后在插件安装器中搜索 `Burning Down the House—Aurora` 安装（国服请使用国服构建，详见下方构建说明）。
 

@@ -1,0 +1,34 @@
+[
+  {
+    "Author": "LeonBlade, 极光",
+    "Name": "Burning Down the House—Aurora",
+    "InternalName": "BDTHPlugin",
+    "Description": "通过坐标移动家具，并解除大部分家具的摆放限制；全界面汉化。",
+    "Punchline": "让房屋装修更轻松！",
+    "AssemblyVersion": "1.7.4.3",
+    "DalamudApiLevel": 15,
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Aphrora12450/BDTHPlugin",
+    "DownloadLinkInstall": "https://github.com/Aphrora12450/BDTHPlugin/releases/download/v1.7.4.3/BDTHPlugin-v1.7.4.3-global.zip",
+    "DownloadLinkUpdate": "https://github.com/Aphrora12450/BDTHPlugin/releases/download/v1.7.4.3/BDTHPlugin-v1.7.4.3-global.zip",
+    "IconUrl": "https://raw.githubusercontent.com/Aphrora12450/BDTHPlugin/main/icon.png",
+    "Tags": [
+      "bdth",
+      "housing",
+      "float",
+      "place",
+      "glitch",
+      "furnishing",
+      "LeonBlade",
+      "Aurora"
+    ],
+    "CategoryTags": [
+      "utility"
+    ],
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "AcceptsFeedback": true
+  }
+]
